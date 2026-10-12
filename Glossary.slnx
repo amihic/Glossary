@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="Glossary.Api/Glossary.Api.csproj" />
+  <Project Path="Glossary.Application/Glossary.Application.csproj" />
+  <Project Path="Glossary.Domain/Glossary.Domain.csproj" />
+  <Project Path="Glossary.Infrastructure/Glossary.Infrastructure.csproj" />
+  <Project Path="Glossary.UnitTests/Glossary.UnitTests.csproj" />
+</Solution>
