@@ -1,6 +1,8 @@
 ﻿using Glossary.Application.Abstractions.Persistence;
 using Glossary.Domain.Entities;
+using Glossary.Domain.Enums;
 using Glossary.Infrastructure.Persistence;
+using Microsoft.EntityFrameworkCore;
 
 namespace Glossary.Infrastructure.Repositories;
 
@@ -13,14 +15,21 @@ public class GlossaryTermRepository : IGlossaryTermRepository
         _context = context;
     }
 
-    public async Task AddAsync(
-        GlossaryTerm glossaryTerm,
-        CancellationToken cancellationToken)
+    public async Task AddAsync(GlossaryTerm glossaryTerm, CancellationToken cancellationToken)
     {
         await _context.GlossaryTerms.AddAsync(
             glossaryTerm,
             cancellationToken);
 
         await _context.SaveChangesAsync(cancellationToken);
+    }
+
+    public async Task<IReadOnlyList<GlossaryTerm>> GetPublishedAsync(CancellationToken cancellationToken)
+    {
+        return await _context.GlossaryTerms
+            .AsNoTracking()
+            .Where(term => term.Status == GlossaryStatus.Published)
+            .OrderBy(term => term.Term)
+            .ToListAsync(cancellationToken);
     }
 }

@@ -5,6 +5,8 @@ using Glossary.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Glossary.Application.Abstractions.Security;
+using Glossary.Infrastructure.Security;
 
 namespace Glossary.Infrastructure.DependencyInjection;
 
@@ -19,6 +21,9 @@ public static class InfrastructureServiceRegistration
                 configuration.GetConnectionString("GlossaryDatabase")));
 
         services.AddScoped<IGlossaryTermRepository, GlossaryTermRepository>();
+        services.AddScoped<IAuthorRepository, AuthorRepository>();
+
+        services.AddScoped<IPasswordHasher, PasswordHasherService>();
 
         return services;
     }
