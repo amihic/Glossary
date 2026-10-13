@@ -12,6 +12,7 @@ public class GlossaryDbContext : DbContext
     }
 
     public DbSet<GlossaryTerm> GlossaryTerms => Set<GlossaryTerm>();
+    public DbSet<Author> Authors => Set<Author>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -43,6 +44,25 @@ public class GlossaryDbContext : DbContext
             entity.HasQueryFilter(x => !x.IsDeleted);
 
             entity.HasIndex(x => x.Term);
+        });
+
+        modelBuilder.Entity<Author>(entity =>
+        {
+            entity.HasKey(x => x.Id);
+
+            entity.Property(x => x.Email)
+                .IsRequired()
+                .HasMaxLength(256);
+
+            entity.HasIndex(x => x.Email)
+                .IsUnique();
+
+            entity.Property(x => x.PasswordHash)
+                .IsRequired()
+                .HasMaxLength(500);
+
+            entity.Property(x => x.CreatedAt)
+                .IsRequired();
         });
     }
 }
