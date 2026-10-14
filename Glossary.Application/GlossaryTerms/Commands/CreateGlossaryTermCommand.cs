@@ -2,4 +2,4 @@
 
 namespace Glossary.Application.GlossaryTerms.Commands;
 
-public sealed record CreateGlossaryTermCommand(string Term, string Definition, Guid CreatedByUserId) : IRequest<Guid>;
+public sealed record CreateGlossaryTermCommand(string Term, string Definition) : IRequest<Guid>;

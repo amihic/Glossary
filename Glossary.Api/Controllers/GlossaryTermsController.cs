@@ -2,6 +2,9 @@
 using Glossary.Application.GlossaryTerms.Queries;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
+using Glossary.Application.GlossaryTerms.Commands;
+using Microsoft.AspNetCore.Authorization;
+using Glossary.Api.Contracts.GlossaryTerms;
 
 namespace Glossary.Api.Controllers;
 
@@ -23,5 +26,22 @@ public class GlossaryTermsController : ControllerBase
         var terms = await _sender.Send(new GetPublishedGlossaryTermsQuery(), cancellationToken);
 
         return Ok(terms);
+    }
+
+    [HttpPost]
+    [Authorize]
+    [ProducesResponseType(StatusCodes.Status201Created)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    public async Task<IActionResult> Create(CreateGlossaryTermRequest request, CancellationToken cancellationToken)
+    {
+        var command = new CreateGlossaryTermCommand(
+            request.Term,
+            request.Definition);
+
+        var termId = await _sender.Send(command, cancellationToken);
+
+        return StatusCode(
+            StatusCodes.Status201Created,
+            new { Id = termId });
     }
 }

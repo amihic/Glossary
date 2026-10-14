@@ -31,4 +31,20 @@ public class AuthorsController : ControllerBase
         return StatusCode(StatusCodes.Status201Created,
             new { Id = authorId });
     }
+
+
+    [HttpPost("login")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    public async Task<IActionResult> Login(LoginAuthorRequest request, CancellationToken cancellationToken)
+    {
+        var token = await _sender.Send(
+            new LoginAuthorCommand(
+                request.Email,
+                request.Password),
+            cancellationToken);
+
+        return Ok(new { AccessToken = token });
+    }
+
 }

@@ -12,9 +12,7 @@ namespace Glossary.Infrastructure.DependencyInjection;
 
 public static class InfrastructureServiceRegistration
 {
-    public static IServiceCollection AddInfrastructure(
-        this IServiceCollection services,
-        IConfiguration configuration)
+    public static IServiceCollection AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
     {
         services.AddDbContext<GlossaryDbContext>(options =>
             options.UseSqlServer(
@@ -24,6 +22,23 @@ public static class InfrastructureServiceRegistration
         services.AddScoped<IAuthorRepository, AuthorRepository>();
 
         services.AddScoped<IPasswordHasher, PasswordHasherService>();
+
+        services.Configure<JwtSettings>(configuration.GetSection(JwtSettings.SectionName));
+
+        var jwtSettings = configuration.GetSection(JwtSettings.SectionName).Get<JwtSettings>();
+
+        if (jwtSettings is null ||
+            string.IsNullOrWhiteSpace(jwtSettings.SecretKey) ||
+            System.Text.Encoding.UTF8.GetByteCount(jwtSettings.SecretKey) < 32 ||
+            string.IsNullOrWhiteSpace(jwtSettings.Issuer) ||
+            string.IsNullOrWhiteSpace(jwtSettings.Audience) ||
+            jwtSettings.ExpirationMinutes <= 0)
+        {
+            throw new InvalidOperationException("JWT configuration is missing or invalid.");
+        }
+
+
+        services.AddScoped<IJwtTokenGenerator, JwtTokenGenerator>();
 
         return services;
     }
