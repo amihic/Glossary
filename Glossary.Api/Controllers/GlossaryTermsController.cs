@@ -44,4 +44,20 @@ public class GlossaryTermsController : ControllerBase
             StatusCodes.Status201Created,
             new { Id = termId });
     }
+
+    [HttpPut("{id:guid}")]
+    [Authorize]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    public async Task<IActionResult> Update(Guid id, CreateGlossaryTermRequest request, CancellationToken cancellationToken)
+    {
+        var command = new UpdateGlossaryTermCommand(
+            id,
+            request.Term,
+            request.Definition);
+
+        await _sender.Send(command, cancellationToken);
+
+        return NoContent();
+    }
 }

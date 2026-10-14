@@ -32,4 +32,17 @@ public class GlossaryTermRepository : IGlossaryTermRepository
             .OrderBy(term => term.Term)
             .ToListAsync(cancellationToken);
     }
+
+    public async Task<GlossaryTerm?> GetByIdAsync(Guid id, CancellationToken cancellationToken)
+    {
+        return await _context.GlossaryTerms
+            .FirstOrDefaultAsync(
+                term => term.Id == id,
+                cancellationToken);
+    }
+
+    public async Task UpdateAsync(GlossaryTerm glossaryTerm, CancellationToken cancellationToken)
+    {
+        await _context.SaveChangesAsync(cancellationToken);
+    }
 }
