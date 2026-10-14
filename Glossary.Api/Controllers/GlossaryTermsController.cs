@@ -60,4 +60,15 @@ public class GlossaryTermsController : ControllerBase
 
         return NoContent();
     }
+
+    [HttpPost("{id:guid}/publish")]
+    [Authorize]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    public async Task<IActionResult> Publish(Guid id, CancellationToken cancellationToken)
+    {
+        await _sender.Send(new PublishGlossaryTermCommand(id), cancellationToken);
+
+        return NoContent();
+    }
 }
