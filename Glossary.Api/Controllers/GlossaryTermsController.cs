@@ -71,4 +71,15 @@ public class GlossaryTermsController : ControllerBase
 
         return NoContent();
     }
+
+    [HttpPost("{id:guid}/archive")]
+    [Authorize]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    public async Task<IActionResult> Archive(Guid id, CancellationToken cancellationToken)
+    {
+        await _sender.Send(new ArchiveGlossaryTermCommand(id), cancellationToken);
+
+        return NoContent();
+    }
 }
