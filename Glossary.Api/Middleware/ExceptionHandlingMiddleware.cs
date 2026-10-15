@@ -58,9 +58,11 @@ public sealed class ExceptionHandlingMiddleware
         {
             Status = (int)statusCode,
             Title = title,
-            Detail = statusCode == HttpStatusCode.InternalServerError
-                ? "An unexpected error occurred."
-                : exception.Message,
+            Detail = exception is ValidationException
+                ? "One or more validation errors occurred."
+                : statusCode == HttpStatusCode.InternalServerError
+                    ? "An unexpected error occurred."
+                    : exception.Message,
             Instance = context.Request.Path
         };
 
