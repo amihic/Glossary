@@ -82,4 +82,17 @@ public class GlossaryTermsController : ControllerBase
 
         return NoContent();
     }
+
+
+    [HttpDelete("{id:guid}")]
+    [Authorize]
+    public async Task<IActionResult> Delete(
+        Guid id,
+        CancellationToken cancellationToken)
+    {
+        await _sender.Send(new DeleteGlossaryTermCommand(id), cancellationToken);
+
+        return NoContent();
+    }
+
 }

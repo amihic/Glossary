@@ -33,14 +33,20 @@ public sealed class ExceptionHandlingMiddleware
 
     private static async Task HandleExceptionAsync(HttpContext context, Exception exception)
     {
+
         var (statusCode, title) = exception switch
         {
             UnauthorizedAccessException => (HttpStatusCode.Unauthorized, "Unauthorized"),
 
+            KeyNotFoundException => (HttpStatusCode.NotFound, "Resource not found"),
+
             DomainException => (HttpStatusCode.BadRequest, "Business rule violation"),
+
+            InvalidOperationException => (HttpStatusCode.Conflict, "Operation conflict"),
 
             _ => (HttpStatusCode.InternalServerError, "Server error")
         };
+
 
         context.Response.StatusCode = (int)statusCode;
         context.Response.ContentType = "application/problem+json";
