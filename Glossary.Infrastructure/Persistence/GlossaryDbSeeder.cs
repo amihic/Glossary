@@ -45,18 +45,18 @@ public sealed class GlossaryDbSeeder
             {
             new
             {
-                Term = "Application Programming Interface",
-                Definition = "An application programming interface (API) defines how software components communicate and exchange data."
+                Term = "abyssal plain",
+                Definition = "The ocean floor offshore from the continental margin, usually very flat with a slight slope."
             },
             new
             {
-                Term = "Dependency Injection",
-                Definition = "Dependency injection is a design technique in which an object receives the dependencies it needs from an external component."
+                Term = "accrete",
+                Definition = "v. To add terranes (small land masses or pieces of crust) to another, usually larger, land mass."
             },
             new
             {
-                Term = "Object-Oriented Programming",
-                Definition = "Object-oriented programming is a programming paradigm based on objects that combine data and behavior."
+                Term = "alkaline",
+                Definition = "Term pertaining to a highly basic, as opposed to acidic, substance. For example, hydroxide or carbonate of sodium or potassium."
             }
         };
 
