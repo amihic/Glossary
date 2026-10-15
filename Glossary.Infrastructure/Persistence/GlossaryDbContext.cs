@@ -1,7 +1,6 @@
 ﻿
 using Glossary.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
-using System.Reflection.Emit;
 
 namespace Glossary.Infrastructure.Persistence;
 

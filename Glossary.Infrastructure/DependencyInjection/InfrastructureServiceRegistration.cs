@@ -7,6 +7,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Glossary.Application.Abstractions.Security;
 using Glossary.Infrastructure.Security;
+using Glossary.Infrastructure.Persistence.Seeding;
 
 namespace Glossary.Infrastructure.DependencyInjection;
 
@@ -39,6 +40,8 @@ public static class InfrastructureServiceRegistration
 
 
         services.AddScoped<IJwtTokenGenerator, JwtTokenGenerator>();
+
+        services.AddScoped<GlossaryDbSeeder>();
 
         return services;
     }

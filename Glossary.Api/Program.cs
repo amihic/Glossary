@@ -1,15 +1,16 @@
+using FluentValidation;
 using Glossary.Api.Middleware;
 using Glossary.Api.Services;
 using Glossary.Application.Abstractions.Security;
 using Glossary.Application.Behaviors;
 using Glossary.Application.GlossaryTerms.Queries;
 using Glossary.Infrastructure.DependencyInjection;
+using Glossary.Infrastructure.Persistence.Seeding;
 using Glossary.Infrastructure.Security;
 using MediatR;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
-using FluentValidation;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -122,6 +123,14 @@ app.MapGet("/weatherforecast", () =>
     return forecast;
 })
 .WithName("GetWeatherForecast");
+
+using (var scope = app.Services.CreateScope())
+{
+    var seeder = scope.ServiceProvider
+        .GetRequiredService<GlossaryDbSeeder>();
+
+    await seeder.SeedAsync();
+}
 
 app.Run();
 
