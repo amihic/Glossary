@@ -5,6 +5,10 @@ using Microsoft.AspNetCore.Mvc;
 using Glossary.Application.GlossaryTerms.Commands;
 using Microsoft.AspNetCore.Authorization;
 using Glossary.Api.Contracts.GlossaryTerms;
+using Glossary.Application.GlossaryTerms.Commands.Update;
+using Glossary.Application.GlossaryTerms.Commands.Publish;
+using Glossary.Application.GlossaryTerms.Commands.Archive;
+using Glossary.Application.GlossaryTerms.Commands.Delete;
 
 namespace Glossary.Api.Controllers;
 
