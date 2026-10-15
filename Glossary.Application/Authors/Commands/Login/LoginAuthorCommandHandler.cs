@@ -1,9 +1,8 @@
-﻿
-using Glossary.Application.Abstractions.Persistence;
+﻿using Glossary.Application.Abstractions.Persistence;
 using Glossary.Application.Abstractions.Security;
 using MediatR;
 
-namespace Glossary.Application.Authors.Commands;
+namespace Glossary.Application.Authors.Commands.Login;
 
 public sealed class LoginAuthorCommandHandler : IRequestHandler<LoginAuthorCommand, string>
 {

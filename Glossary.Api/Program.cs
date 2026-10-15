@@ -1,6 +1,7 @@
 using Glossary.Api.Middleware;
 using Glossary.Api.Services;
 using Glossary.Application.Abstractions.Security;
+using Glossary.Application.Behaviors;
 using Glossary.Application.GlossaryTerms.Queries;
 using Glossary.Infrastructure.DependencyInjection;
 using Glossary.Infrastructure.Security;
@@ -8,6 +9,7 @@ using MediatR;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
+using FluentValidation;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -40,8 +42,15 @@ builder.Services.AddSwaggerGen(options =>
 builder.Services.AddInfrastructure(builder.Configuration);
 
 builder.Services.AddMediatR(cfg =>
+{
     cfg.RegisterServicesFromAssembly(
-        typeof(GetPublishedGlossaryTermsQuery).Assembly));
+        typeof(GetPublishedGlossaryTermsQuery).Assembly);
+
+    cfg.AddOpenBehavior(typeof(ValidationBehavior<,>));
+});
+
+builder.Services.AddValidatorsFromAssembly(
+    typeof(GetPublishedGlossaryTermsQuery).Assembly);
 
 builder.Services.AddControllers();
 

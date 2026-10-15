@@ -3,6 +3,7 @@ using System.Net;
 using System.Text.Json;
 using Glossary.Domain.Exceptions;
 using Microsoft.AspNetCore.Mvc;
+using FluentValidation;
 
 namespace Glossary.Api.Middleware;
 
@@ -40,6 +41,8 @@ public sealed class ExceptionHandlingMiddleware
 
             KeyNotFoundException => (HttpStatusCode.NotFound, "Resource not found"),
 
+            ValidationException => (HttpStatusCode.BadRequest, "Validation failed"),
+
             DomainException => (HttpStatusCode.BadRequest, "Business rule violation"),
 
             InvalidOperationException => (HttpStatusCode.Conflict, "Operation conflict"),
@@ -60,6 +63,17 @@ public sealed class ExceptionHandlingMiddleware
                 : exception.Message,
             Instance = context.Request.Path
         };
+
+        if (exception is ValidationException validationException)
+        {
+            var errors = validationException.Errors
+                .GroupBy(error => error.PropertyName)
+                .ToDictionary(
+                    group => group.Key,
+                    group => group.Select(error => error.ErrorMessage).ToArray());
+
+            problemDetails.Extensions["errors"] = errors;
+        }
 
         await context.Response.WriteAsJsonAsync(
             problemDetails,

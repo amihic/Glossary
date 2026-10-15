@@ -1,6 +1,8 @@
 ﻿
 using Glossary.Api.Contracts.Authors;
 using Glossary.Application.Authors.Commands;
+using Glossary.Application.Authors.Commands.Login;
+using Glossary.Application.Authors.Commands.Register;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 

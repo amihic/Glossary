@@ -1,10 +1,9 @@
-﻿
-using Glossary.Application.Abstractions.Persistence;
+﻿using Glossary.Application.Abstractions.Persistence;
 using Glossary.Application.Abstractions.Security;
 using Glossary.Domain.Entities;
 using MediatR;
 
-namespace Glossary.Application.Authors.Commands;
+namespace Glossary.Application.Authors.Commands.Register;
 
 public sealed class RegisterAuthorCommandHandler : IRequestHandler<RegisterAuthorCommand, Guid>
 {
