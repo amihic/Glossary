@@ -1,22 +1,21 @@
 ﻿using Glossary.Application.Abstractions.Persistence;
 using Glossary.Application.Abstractions.Security;
-using Glossary.Domain.Exceptions;
 using MediatR;
 
-namespace Glossary.Application.GlossaryTerms.Commands;
+namespace Glossary.Application.GlossaryTerms.Commands.Archive;
 
-public sealed class UpdateGlossaryTermCommandHandler : IRequestHandler<UpdateGlossaryTermCommand>
+public sealed class ArchiveGlossaryTermCommandHandler : IRequestHandler<ArchiveGlossaryTermCommand>
 {
     private readonly IGlossaryTermRepository _repository;
     private readonly ICurrentUser _currentUser;
 
-    public UpdateGlossaryTermCommandHandler(IGlossaryTermRepository repository, ICurrentUser currentUser)
+    public ArchiveGlossaryTermCommandHandler(IGlossaryTermRepository repository, ICurrentUser currentUser)
     {
         _repository = repository;
         _currentUser = currentUser;
     }
 
-    public async Task Handle(UpdateGlossaryTermCommand request, CancellationToken cancellationToken)
+    public async Task Handle(ArchiveGlossaryTermCommand request, CancellationToken cancellationToken)
     {
         var glossaryTerm = await _repository.GetByIdAsync(request.Id, cancellationToken);
 
@@ -27,10 +26,10 @@ public sealed class UpdateGlossaryTermCommandHandler : IRequestHandler<UpdateGlo
 
         if (glossaryTerm.CreatedByUserId != _currentUser.UserId)
         {
-            throw new UnauthorizedAccessException("You are not allowed to modify this term.");
+            throw new UnauthorizedAccessException("You are not allowed to archive this term.");
         }
 
-        glossaryTerm.Update(request.Term, request.Definition);
+        glossaryTerm.Archive();
 
         await _repository.UpdateAsync(glossaryTerm, cancellationToken);
     }

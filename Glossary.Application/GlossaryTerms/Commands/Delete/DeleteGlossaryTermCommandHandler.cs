@@ -1,9 +1,8 @@
-﻿
-using Glossary.Application.Abstractions.Persistence;
+﻿using Glossary.Application.Abstractions.Persistence;
 using Glossary.Application.Abstractions.Security;
 using MediatR;
 
-namespace Glossary.Application.GlossaryTerms.Commands;
+namespace Glossary.Application.GlossaryTerms.Commands.Delete;
 
 public sealed class DeleteGlossaryTermCommandHandler : IRequestHandler<DeleteGlossaryTermCommand>
 {

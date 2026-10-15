@@ -2,20 +2,20 @@
 using Glossary.Application.Abstractions.Security;
 using MediatR;
 
-namespace Glossary.Application.GlossaryTerms.Commands;
+namespace Glossary.Application.GlossaryTerms.Commands.Publish;
 
-public sealed class ArchiveGlossaryTermCommandHandler : IRequestHandler<ArchiveGlossaryTermCommand>
+public sealed class PublishGlossaryTermCommandHandler : IRequestHandler<PublishGlossaryTermCommand>
 {
     private readonly IGlossaryTermRepository _repository;
     private readonly ICurrentUser _currentUser;
 
-    public ArchiveGlossaryTermCommandHandler(IGlossaryTermRepository repository, ICurrentUser currentUser)
+    public PublishGlossaryTermCommandHandler(IGlossaryTermRepository repository, ICurrentUser currentUser)
     {
         _repository = repository;
         _currentUser = currentUser;
     }
 
-    public async Task Handle(ArchiveGlossaryTermCommand request, CancellationToken cancellationToken)
+    public async Task Handle(PublishGlossaryTermCommand request, CancellationToken cancellationToken)
     {
         var glossaryTerm = await _repository.GetByIdAsync(request.Id, cancellationToken);
 
@@ -26,10 +26,10 @@ public sealed class ArchiveGlossaryTermCommandHandler : IRequestHandler<ArchiveG
 
         if (glossaryTerm.CreatedByUserId != _currentUser.UserId)
         {
-            throw new UnauthorizedAccessException("You are not allowed to archive this term.");
+            throw new UnauthorizedAccessException("You are not allowed to publish this term.");
         }
 
-        glossaryTerm.Archive();
+        glossaryTerm.Publish();
 
         await _repository.UpdateAsync(glossaryTerm, cancellationToken);
     }

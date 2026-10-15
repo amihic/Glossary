@@ -3,7 +3,7 @@ using Glossary.Application.Abstractions.Security;
 using Glossary.Domain.Entities;
 using MediatR;
 
-namespace Glossary.Application.GlossaryTerms.Commands;
+namespace Glossary.Application.GlossaryTerms.Commands.Create;
 
 public sealed class CreateGlossaryTermCommandHandler : IRequestHandler<CreateGlossaryTermCommand, Guid>
 {
