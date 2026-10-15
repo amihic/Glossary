@@ -1,5 +1,4 @@
-﻿
-namespace Glossary.Application.Abstractions.Security;
+﻿namespace Glossary.Application.Abstractions.Security;
 
 public interface IPasswordHasher
 {

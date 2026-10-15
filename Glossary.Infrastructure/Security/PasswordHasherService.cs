@@ -1,5 +1,4 @@
-﻿
-using Glossary.Application.Abstractions.Security;
+﻿using Glossary.Application.Abstractions.Security;
 using Glossary.Domain.Entities;
 using Microsoft.AspNetCore.Identity;
 
@@ -11,7 +10,7 @@ public class PasswordHasherService : IPasswordHasher
 
     public string HashPassword(string password)
     {
-        var author = Author.Create(
+        var author = new Author(
             "temporary@example.com",
             "temporary-hash");
 
@@ -20,7 +19,7 @@ public class PasswordHasherService : IPasswordHasher
 
     public bool VerifyPassword(string password, string passwordHash)
     {
-        var author = Author.Create(
+        var author = new Author(
             "temporary@example.com",
             passwordHash);
 

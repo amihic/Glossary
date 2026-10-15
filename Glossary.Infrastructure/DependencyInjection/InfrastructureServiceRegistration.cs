@@ -1,13 +1,11 @@
-﻿
-using Glossary.Application.Abstractions.Persistence;
-using Glossary.Infrastructure.Persistence;
-using Glossary.Infrastructure.Repositories;
+﻿using Glossary.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Glossary.Application.Abstractions.Security;
 using Glossary.Infrastructure.Security;
 using Glossary.Infrastructure.Persistence.Seeding;
+using Glossary.Application.Abstractions;
 
 namespace Glossary.Infrastructure.DependencyInjection;
 
@@ -19,8 +17,8 @@ public static class InfrastructureServiceRegistration
             options.UseSqlServer(
                 configuration.GetConnectionString("GlossaryDatabase")));
 
-        services.AddScoped<IGlossaryTermRepository, GlossaryTermRepository>();
-        services.AddScoped<IAuthorRepository, AuthorRepository>();
+        services.AddScoped<IApplicationDbContext>(
+            serviceProvider => serviceProvider.GetRequiredService<GlossaryDbContext>());
 
         services.AddScoped<IPasswordHasher, PasswordHasherService>();
 

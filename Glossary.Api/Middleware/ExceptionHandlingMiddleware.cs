@@ -1,9 +1,9 @@
-﻿
-using System.Net;
+﻿using System.Net;
 using System.Text.Json;
 using Glossary.Domain.Exceptions;
 using Microsoft.AspNetCore.Mvc;
 using FluentValidation;
+using Glossary.Application.Exceptions;
 
 namespace Glossary.Api.Middleware;
 
@@ -37,6 +37,8 @@ public sealed class ExceptionHandlingMiddleware
 
         var (statusCode, title) = exception switch
         {
+            ForbiddenAccessException => (HttpStatusCode.Forbidden, "Forbidden"),
+
             UnauthorizedAccessException => (HttpStatusCode.Unauthorized, "Unauthorized"),
 
             KeyNotFoundException => (HttpStatusCode.NotFound, "Resource not found"),

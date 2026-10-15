@@ -1,5 +1,4 @@
-﻿
-namespace Glossary.Infrastructure.Security;
+﻿namespace Glossary.Infrastructure.Security;
 
 public sealed class JwtSettings
 {

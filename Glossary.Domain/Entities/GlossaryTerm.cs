@@ -16,6 +16,15 @@ public class GlossaryTerm
     {
     }
 
+    public GlossaryTerm(string term, string definition, Guid createdByUserId)
+    {
+        Term = term;
+        Definition = definition;
+        CreatedByUserId = createdByUserId;
+        Status = GlossaryStatus.Draft;
+        CreatedAt = DateTime.UtcNow;
+    }
+
     public Guid Id { get; private set; }
 
     public string Term { get; private set; } = string.Empty;
@@ -34,27 +43,8 @@ public class GlossaryTerm
 
     public DateTimeOffset? DeletedAt { get; private set; }
 
-    // main operations
 
-    public static GlossaryTerm Create(
-        string term,
-        string definition,
-        Guid createdByUserId)
-    {
-        EnsureTermIsNotEmpty(term);
-        EnsureDefinitionIsNotEmpty(definition);
-        EnsureCreatorIdIsValid(createdByUserId);
-
-        return new GlossaryTerm
-        {
-            Id = Guid.NewGuid(),
-            Term = term.Trim(),
-            Definition = definition.Trim(),
-            Status = GlossaryStatus.Draft,
-            CreatedByUserId = createdByUserId,
-            CreatedAt = DateTimeOffset.UtcNow
-        };
-    }
+    //main operations
 
     public void Update(string term, string definition)
     {

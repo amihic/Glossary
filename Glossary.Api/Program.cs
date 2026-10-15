@@ -3,14 +3,15 @@ using Glossary.Api.Middleware;
 using Glossary.Api.Services;
 using Glossary.Application.Abstractions.Security;
 using Glossary.Application.Behaviors;
-using Glossary.Application.GlossaryTerms.Queries;
+using Glossary.Application.Queries;
 using Glossary.Infrastructure.DependencyInjection;
+using Glossary.Infrastructure.Persistence;
 using Glossary.Infrastructure.Persistence.Seeding;
 using Glossary.Infrastructure.Security;
-using MediatR;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -105,10 +106,13 @@ app.UseAuthorization();
 
 app.MapControllers();
 
-using (var scope = app.Services.CreateScope())
+using (var scope = app.Services.CreateAsyncScope())
 {
-    var seeder = scope.ServiceProvider
-        .GetRequiredService<GlossaryDbSeeder>();
+    var dbContext = scope.ServiceProvider.GetRequiredService<GlossaryDbContext>();
+
+    await dbContext.Database.MigrateAsync();
+
+    var seeder = scope.ServiceProvider.GetRequiredService<GlossaryDbSeeder>();
 
     await seeder.SeedAsync();
 }

@@ -1,8 +1,6 @@
-﻿
-using Glossary.Api.Contracts.Authors;
-using Glossary.Application.Authors.Commands;
-using Glossary.Application.Authors.Commands.Login;
-using Glossary.Application.Authors.Commands.Register;
+﻿using Glossary.Api.Requests.GlossaryTerms;
+using Glossary.Application.Commands.Login;
+using Glossary.Application.Commands.Register;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
@@ -22,6 +20,8 @@ public class AuthorsController : ControllerBase
     [HttpPost("register")]
     [ProducesResponseType(StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
     public async Task<IActionResult> Register(RegisterAuthorRequest request, CancellationToken cancellationToken)
     {
         var authorId = await _sender.Send(
@@ -30,14 +30,16 @@ public class AuthorsController : ControllerBase
                 request.Password),
             cancellationToken);
 
-        return StatusCode(StatusCodes.Status201Created,
+        return StatusCode(
+            StatusCodes.Status201Created,
             new { Id = authorId });
     }
 
-
     [HttpPost("login")]
     [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
     public async Task<IActionResult> Login(LoginAuthorRequest request, CancellationToken cancellationToken)
     {
         var token = await _sender.Send(
@@ -48,5 +50,4 @@ public class AuthorsController : ControllerBase
 
         return Ok(new { AccessToken = token });
     }
-
 }

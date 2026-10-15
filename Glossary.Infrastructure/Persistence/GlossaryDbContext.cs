@@ -1,10 +1,10 @@
-﻿
+﻿using Glossary.Application.Abstractions;
 using Glossary.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace Glossary.Infrastructure.Persistence;
 
-public class GlossaryDbContext : DbContext
+public class GlossaryDbContext : DbContext, IApplicationDbContext
 {
     public GlossaryDbContext(DbContextOptions<GlossaryDbContext> options): base(options)
     {

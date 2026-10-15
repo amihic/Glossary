@@ -1,6 +1,4 @@
-﻿
-using Glossary.Domain.Entities;
-using Glossary.Infrastructure.Persistence;
+﻿using Glossary.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 using Glossary.Application.Abstractions.Security;
 using System.Security.Cryptography;
@@ -33,7 +31,7 @@ public sealed class GlossaryDbSeeder
             var randomPassword = Convert.ToBase64String(RandomNumberGenerator.GetBytes(32));
             var passwordHash = _passwordHasher.HashPassword(randomPassword);
 
-            author = Author.Create(systemAuthorEmail, passwordHash);
+            author = new Author(systemAuthorEmail, passwordHash);
 
             _dbContext.Authors.Add(author);
 
@@ -72,7 +70,7 @@ public sealed class GlossaryDbSeeder
                 continue;
             }
 
-            var term = GlossaryTerm.Create(
+            var term = new GlossaryTerm(
                 seedTerm.Term,
                 seedTerm.Definition,
                 author.Id);

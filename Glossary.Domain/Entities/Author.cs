@@ -1,10 +1,17 @@
-﻿
-namespace Glossary.Domain.Entities;
+﻿namespace Glossary.Domain.Entities;
 
 public class Author
 {
     private Author()
     {
+    }
+
+    public Author(string email, string passwordHash)
+    {
+        Id = Guid.NewGuid();
+        Email = email;
+        PasswordHash = passwordHash;
+        CreatedAt = DateTimeOffset.UtcNow;
     }
 
     public Guid Id { get; private set; }
@@ -14,25 +21,4 @@ public class Author
     public string PasswordHash { get; private set; } = string.Empty;
 
     public DateTimeOffset CreatedAt { get; private set; }
-
-    public static Author Create(string email, string passwordHash)
-    {
-        if (string.IsNullOrWhiteSpace(email))
-        {
-            throw new ArgumentException("Email cannot be empty.");
-        }
-
-        if (string.IsNullOrWhiteSpace(passwordHash))
-        {
-            throw new ArgumentException("Password hash cannot be empty.");
-        }
-
-        return new Author
-        {
-            Id = Guid.NewGuid(),
-            Email = email.Trim().ToLowerInvariant(),
-            PasswordHash = passwordHash,
-            CreatedAt = DateTimeOffset.UtcNow
-        };
-    }
 }
