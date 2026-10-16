@@ -11,9 +11,7 @@ public sealed class ArchiveGlossaryTermCommandHandler : IRequestHandler<ArchiveG
     private readonly IApplicationDbContext _dbContext;
     private readonly ICurrentUser _currentUser;
 
-    public ArchiveGlossaryTermCommandHandler(
-        IApplicationDbContext dbContext,
-        ICurrentUser currentUser)
+    public ArchiveGlossaryTermCommandHandler( IApplicationDbContext dbContext, ICurrentUser currentUser)
     {
         _dbContext = dbContext;
         _currentUser = currentUser;

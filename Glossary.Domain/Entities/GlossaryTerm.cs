@@ -25,7 +25,7 @@ public class GlossaryTerm
         CreatedAt = DateTime.UtcNow;
     }
 
-    public Guid Id { get; private set; }
+    public Guid Id { get; private set; } = Guid.NewGuid();
 
     public string Term { get; private set; } = string.Empty;
 
