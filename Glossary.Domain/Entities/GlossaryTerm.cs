@@ -18,11 +18,15 @@ public class GlossaryTerm
 
     public GlossaryTerm(string term, string definition, Guid createdByUserId)
     {
-        Term = term;
-        Definition = definition;
+        EnsureTermIsNotEmpty(term);
+        EnsureDefinitionIsNotEmpty(definition);
+        EnsureCreatorIdIsValid(createdByUserId);
+
+        Term = term.Trim();
+        Definition = definition.Trim();
         CreatedByUserId = createdByUserId;
         Status = GlossaryStatus.Draft;
-        CreatedAt = DateTime.UtcNow;
+        CreatedAt = DateTimeOffset.UtcNow;
     }
 
     public Guid Id { get; private set; } = Guid.NewGuid();
