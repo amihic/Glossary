@@ -1,5 +1,4 @@
-﻿
-using System.Text;
+﻿using System.Text;
 using Glossary.Infrastructure.Security;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
