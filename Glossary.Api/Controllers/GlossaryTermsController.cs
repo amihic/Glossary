@@ -1,7 +1,6 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authorization;
-using Glossary.Api.Requests.GlossaryTerms;
 using Glossary.Application.DTOs;
 using Glossary.Application.Queries;
 using Glossary.Application.Commands.Create;
@@ -9,6 +8,7 @@ using Glossary.Application.Commands.Update;
 using Glossary.Application.Commands.Publish;
 using Glossary.Application.Commands.Archive;
 using Glossary.Application.Commands.Delete;
+using Glossary.Api.Requests;
 
 namespace Glossary.Api.Controllers;
 
@@ -41,7 +41,7 @@ public class GlossaryTermsController : ControllerBase
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<IActionResult> Create(CreateGlossaryTermRequest request, CancellationToken cancellationToken)
+    public async Task<IActionResult> Create(CreateGlossaryTermCommand request, CancellationToken cancellationToken)
     {
         var command = new CreateGlossaryTermCommand(
             request.Term,
